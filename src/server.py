@@ -3,12 +3,12 @@ from datetime import datetime, timedelta
 from mcp.server.fastmcp import FastMCP
 
 # Custom modules
-from alpaca_client import AlpacaClient
-from models import (
+from .alpaca_client import AlpacaClient
+from .models import (
     AlpacaOrderRequest, AlpacaOrderType, 
     AlpacaOrderSide, AlpacaTimeInForce, AlpacaTimeFrame
 )
-import calls
+from . import calls
 
 # Create the MCP server with a name and dependencies
 mcp = FastMCP("Alpaca Trading", 
@@ -662,4 +662,8 @@ Please use the appropriate resources to gather this information.
 
 # Run the server
 if __name__ == "__main__":
+    mcp.run(transport='stdio')
+
+def main():
+    """Entry point for the MCP server."""
     mcp.run(transport='stdio')

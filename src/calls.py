@@ -19,7 +19,7 @@ from alpaca.data.requests import (
 from alpaca.data.timeframe import TimeFrame
 
 # Local imports
-from models import (
+from .models import (
     AlpacaOrder, 
     AlpacaOrderRequest, 
     AlpacaPosition, 
